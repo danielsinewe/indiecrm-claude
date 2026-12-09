@@ -133,21 +133,66 @@ rationale and before/after result counts in the draft.
 ## Test additional lookalike filters
 
 A filter passes when the refreshed results still contain every verified
-reference profile by its source identity. Additional people may remain. Use
+reference profile by its source identity. This is the pass criterion whether
+the reference is the only match or other people also remain. Never rank, reject
+or choose candidate filters by how many other people remain. A candidate is
+unverified if the reference identity cannot be checked. Use
 professional facets and keep names and direct profile IDs out of candidate
 filters. Test each value against the same baseline before combining it. Use
 the browser's supported JavaScript UI controls to group repeated operations
 when available, and verify the selected filter and refreshed results each time.
 
+Build the combination with the most distinct, professionally supported facets
+you can verify. Start with the verified baseline, add passing facets one at a
+time, and check the exact references after each refresh. If a new facet drops a
+reference, restore the last passing combination and try supported alternatives.
+Reopen the complete final URL and check both the filters and reference identities
+again. Describe it as the largest verified combination among the tested facets.
+Distinguish a source filter classification from an independently verified fact
+when they differ. Revalidate the combination in each new search.
+
 Profile text can suggest a candidate facet. Only a live result confirms how
 Sales Navigator classifies the profile. Test function, industry, title,
 headquarters, person location, total experience, company tenure, role tenure
 and profile language separately. Suggestions shown outside applied results
-do not count. Report before/after counts and verified seed presence. Reopen
+do not count. Lead with which criteria kept the reference in the results.
+In Voice, give the criterion and whether the reference remained in a complete
+sentence. Give counts when asked or when measuring audience size. Keep observed
+counts in MCP evidence. Reopen
 the full URL for the intended combination and repeat the identity check before
 saving the selected criteria in IndieCRM.
 
+### Broaden a verified lookalike search
+
+Start from the last verified combination. Clear temporary first and last name
+filters and the reference's current employer when broadening beyond that company.
+Current employer and company headquarters are separate filters. Preserve criteria
+the user prioritizes, even if the source classification is imperfect. Change
+one other criterion at a time, and record the observed count label and full URL.
+When the result list grows, a reference absent from the first page is unverified,
+not excluded. Save an explicitly selected broad search as observed with that
+limitation. Count labels such as 1.5K+ are lower bounds, not coverage. Report
+collection coverage separately and use the supported all-page continuation path.
+
 ## Change, observe, explain
+
+### Continue from a chat without a browser
+
+When the user authorizes a new cloud chat and the current session cannot
+control the ChatGPT cloud browser, use the host's create-thread tool with
+target `chatgptWorkCloud` where available. Keep the current conversation for
+steering. Pass the exact workspace, product and draft IDs, revision, pending
+request, last verified criteria and reference profiles, and the requested next
+test. Continue the same draft. For exploratory tests, keep the saved criteria
+and use a temporary browser tab.
+
+Check that the new chat can control the browser, access the native IndieCRM
+tools and open the authenticated Sales Navigator search. A thread creation
+receipt alone only confirms setup was requested. If the cloud route is
+unavailable or cannot perform the required action, try the ChatGPT in-app
+browser in the background. Report the specific blocker after both routes
+have been checked.
+
 
 1. Discover available browser capabilities. Use ChatGPT cloud browser first,
    then ChatGPT in-app browser. Reuse a suitable source tab in the background;
@@ -172,10 +217,12 @@ saving the selected criteria in IndieCRM.
    that URL from labels. A stored observation is not live now.
 Keep the result list visible while tuning criteria where the host supports it.
 During refresh, label the last verified results with their previous filters.
-After each change show the active criteria and the before/after observed counts.
+After each change show the active criteria. In seed mode, lead with reference
+presence and keep before/after counts in the observation. In interview mode,
+report the before/after counts.
 In Voice, mention visible matches when they help decide the next filter.
 
-4. After **each actual filter change**, report the actual new label and its
+4. In filter-interview mode, after **each actual filter change**, report the actual new label and its
    limitation, then the next useful choice. For example: “Function Legal now
    shows 1K+; exact total unavailable. Next narrow geography?” This is an example,
    not a live result. Keep the current state even for zero or unknown results;
@@ -213,7 +260,7 @@ normalized import digest requirements. Use `save-lead-research` for authorized
 persistence and managed images. Batch completion automatically creates/reuses CRM
 contacts, companies and list memberships; no pipeline deals or outreach. No new
 eligible rows means no new batch. Existing lists are preserved after an audience
-mistake. Larger/all-page collection needs its explicit supported route and actual
+mistake. For larger or all-page collection, follow [collection and recovery](references/collection.md). It requires actual
 coverage accounting; a bounded handoff never proves all-page completion.
 
 Report the mode, draft ID/revision, final criteria, observed label and timestamp,
