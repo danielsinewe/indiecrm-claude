@@ -1,15 +1,17 @@
 {
   "name": "indiecrm",
   "displayName": "IndieCRM",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Review your sales pipeline, find contacts and companies, create and move deals, log activities, and save verified lead research using your IndieCRM account.",
   "author": {
     "name": "IndieCRM",
     "url": "https://indiecrm.app"
   },
   "homepage": "https://indiecrm.app/claude",
+  "privacyPolicyUrl": "https://indiecrm.app/privacy",
   "repository": "https://github.com/danielsinewe/indiecrm-claude",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "crm",
     "sales",

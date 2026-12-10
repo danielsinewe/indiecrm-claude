@@ -1,6 +1,6 @@
 # IndieCRM for Claude
 
-![IndieCRM](assets/logo.png)
+![IndieCRM](https://raw.githubusercontent.com/danielsinewe/indiecrm-claude/main/assets/logo.png)
 
 Your sales pipeline, one conversation away. Connect IndieCRM to Claude to review
 open deals, find the right contact, and keep your pipeline current while you work.
