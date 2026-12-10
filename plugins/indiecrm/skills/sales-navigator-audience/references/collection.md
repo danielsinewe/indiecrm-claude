@@ -30,7 +30,7 @@ supported IndieCRM import workflow, verify the saved batch, and recover
 available photos and company logos separately. Report observed coverage,
 new/reused/held records and any remaining gaps. Close temporary browser tabs.
 
-When the installed local IndieCRM skill is available, its Sales Navigator
+When the local IndieCRM skill is available, its Sales Navigator
 collection reference contains the detailed checkpoint format, preparation
 helpers and local CLI recovery steps. The browser and workspace authorization
 rules apply to both hosts.

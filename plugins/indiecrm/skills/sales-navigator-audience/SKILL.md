@@ -7,7 +7,7 @@ description: Build and resume a verified Sales Navigator audience in IndieCRM us
 
 Use this skill for audience design through the connected IndieCRM MCP tools.
 This portable workflow
-is owned by IndieCRM and needs no local skill path or Mac installation. It stores
+is owned by IndieCRM and needs no local skill path or Mac setup. It stores
 planning evidence, not leads. Read [workflow and tool contract](references/workflow.md)
 for examples, resume rules and collection boundaries, and [skill boundaries](references/skill-boundaries.md)
 when choosing among overlapping workflows.
@@ -25,8 +25,8 @@ tool is callable in this host.
 If a required operation is missing, stop before any draft or browser mutation.
 Use an available read tool to preserve/report the exact draft ID, revision,
 pending request and last observation with its timestamp. Report a product
-capability failure, not a finished test. Never substitute a local CLI, SDK,
-direct HTTP, generic executor, another connector or a second draft. Do not
+capability failure, not a finished test. Never substitute a local command-line tool, SDK,
+raw API request, generic executor, another connector or a second draft. Do not
 finish, reset or replay an existing pending request to hide this failure.
 Resume the same draft only after the native product path is actually available.
 
@@ -82,12 +82,12 @@ profile**. The user need not supply or correct it. Inspect the visible company
 field and current Experience roles, their dates/Present labels and actual company
 links; preserve parallel current roles rather than choosing the first employer.
 A title, historical email signature, seller product or saved CRM company is not
-this input. Record the exact observed company in `verify_audience_seed.company`,
+this input. Record the exact observed company in the `company` field of `verify_audience_seed`,
 plus `companyProfileUrl` and `companyRoleDateLabel` when actually visible; explain
 missing links or ambiguous roles in `evidence` without inventing them.
 
 Use the returned `referenceInputs[seedIndex].companyName` for the next company
-input. It comes from the verified person observation; `state.seeds[].company`
+input. It comes from the verified person observation; each seed's `company` in `state`
 may still be historical CRM context. Pass the observed name unchanged to a
 company-name control when that step is intended; do not substitute the person's
 job title or automatically add a Current job title filter. Use the visible
@@ -95,7 +95,7 @@ job title or automatically add a Current job title filter. Use the visible
 
 - Start with the company link recorded on the person's profile. If it uses a
   public slug, follow that link in the permitted browser and use the actual
-  numeric company ID from its visible Sales Navigator link or rendered DOM,
+  numeric company ID from its visible Sales Navigator link or rendered page,
   when available. Never infer an ID from the company name.
 - Type the exact company name and wait for the suggestions for that input.
   Inspect the rendered suggestion's link or stable company ID. When the host

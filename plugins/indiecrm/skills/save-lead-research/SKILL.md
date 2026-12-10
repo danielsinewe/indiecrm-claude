@@ -55,7 +55,7 @@ unless an actual source Function was observed.
    saved-list memberships through the existing completion trigger. Report the returned count and the destination workspace.
 6. Once the list is complete, optionally call `save_research_images` with
    authorized image files in groups of at most 8. This tool requires a completed
-   list. Include the real `https://media.licdn.com` source URL and base64-encoded
+   list. Include the real source URL on LinkedIn's media image host and base64-encoded
    bytes; keep the group's combined base64 length at most 7,000,000 characters.
    Report image failures separately from the lead import; images are optional.
 

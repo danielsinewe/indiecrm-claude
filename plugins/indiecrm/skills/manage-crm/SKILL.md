@@ -148,7 +148,7 @@ Before any audience draft or browser mutation, verify the host can actually call
 the required native request/change, seed-verification, observation and selection
 tools documented by that skill. Schema discovery alone is insufficient. Missing
 operations are a product capability failure: preserve the exact checkpoint and
-stop; never bridge through local CLI/SDK/direct HTTP or complete/reset a pending
+stop; never bridge through a local command-line tool, SDK, raw API request or complete/reset a pending
 request to imply the normal plugin worked.
 
 ## Connect an allowed browser and continue research
@@ -168,7 +168,7 @@ extension pairing can remain offline while the permitted host UI works; do not
 start Chrome or relabel pairing as a verified host connection.
 
 For the recorded profile-to-audience method, follow the packaged audience skill.
-If the separately installed sales-navigator-lead-search skill is available,
+If the separate sales-navigator-lead-search skill is available,
 consult its profile-to-audience reference for additional recording context. Resolve the exact named
 reference person from an observed profile URL; a same-name company is not the
 person. Derive the audience from actual reference evidence and requested criteria.
@@ -217,8 +217,8 @@ Products use `workspaceId`, while CRM records and research use the app/data scop
   records remain; product assignments follow the app's existing clearing/backfill
   rules. Resolve the target ID first and explain that effect when relevant.
 
-Use the live tool schema. CLI `indiecrm call` invokes the same API and permissions;
-there is no separate CLI product-write implementation. Respect the selected
+Use the live tool schema. The IndieCRM command-line tool uses the same API and
+permissions; it has no separate product-write implementation. Respect the selected
 workspace and existing plan limit. Never test writes against real saved products.
 
 ## Review the pipeline and find records
@@ -275,7 +275,7 @@ deal creation or activity logging, which have no idempotency key.
 
 For a question about notes or prior activity, read the saved Activities object
 through `search_workspace` even when `list_deals` returns `notes:null`. Resolve
-the exact contact and deal first. `list_deals` includes `contact.id` and deal
+the exact contact and deal first. `list_deals` includes the contact's `id` and the deal
 `id`, so a single subsequent call can read both direct associations.
 
 Use `sources:["activities"]`, `appId`, and `contactId` and/or `dealId`. Both IDs

@@ -64,13 +64,13 @@ Keep unsupported keys out: these input objects use strict schemas.
 `save_research_images` requires `dataScopeId`, `batchId`, and `images` (1–8).
 The batch must already be complete.
 Each image contains `kind` (`photo` or `logo`), `identity` (1–700 characters),
-`sourceUrl` (an HTTPS URL on `media.licdn.com` of at most 2,500 characters), and
+`sourceUrl` (an HTTPS address on LinkedIn's media image host, at most 2,500 characters), and
 `dataBase64` (4–7,000,000 characters). The entire group's combined base64 length
 must be at most 7,000,000 characters, and each decoded image must be nonempty
 and at most 5,000,000 bytes. For a photo, the identity is the normalized lead
 profile URL stored by the importer. For a logo, it is the source company ID used
-by the saved leads. The importer normalizes Sales Navigator URLs to
-`https://www.linkedin.com` plus the source pathname, dropping query strings and
+by the saved leads. The importer normalizes Sales Navigator URLs to the secure
+LinkedIn www origin plus the source pathname, dropping query strings and
 fragments. Read each returned `saved` flag; do not assume every image was stored.
 
 `finish_research_batch` requires only `dataScopeId` and `batchId`, and returns
