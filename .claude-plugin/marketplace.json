@@ -11,8 +11,8 @@
     {
       "name": "indiecrm",
       "source": "./plugins/indiecrm",
-      "description": "Review your pipeline, manage deals, and save verified lead research with your IndieCRM account.",
-      "version": "0.1.9",
+      "description": "Manage your IndieCRM pipeline from Claude: read and update deals, contacts, companies and products, log activities, run people searches and enrichment, build Sales Navigator audiences, and save verified lead research.",
+      "version": "0.1.10",
       "category": "productivity",
       "keywords": [
         "crm",

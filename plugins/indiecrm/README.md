@@ -6,12 +6,18 @@ your pipeline current while you work.
 
 ## What it does
 
-| Workflow         | What Claude can do                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------- |
-| Pipeline review  | Review recent open deals, group values by currency, and suggest next steps.                             |
-| Contact lookup   | Find contacts and companies in the workspace you choose.                                                |
-| Deal updates     | Create deals, move them between pipeline stages, and record notes or calls.                             |
-| Research handoff | Save verified lead research and available images to New leads, for workspaces with private beta access. |
+It reads and changes data in your IndieCRM workspace. Everything below runs
+only when you ask for it.
+
+| Area | Reads | Creates, changes or removes |
+| --- | --- | --- |
+| Pipeline | Deals, contacts, companies, follow-ups, notes, field history and the daily sales brief. | Creates deals, moves them between stages, pins deals, repairs a deal's contact link, updates company fields, and logs notes, calls, emails and meetings as activities. |
+| Products | Products in the workspace. | Creates, updates and deletes products. Deletion acts only on the exact product you select. |
+| Lead research | Saved lead lists, research batches and discovery leads. | Starts and finishes research batches, saves researched leads, company research and images to New leads, and moves saved images. |
+| People search and enrichment | Saved searches and their results. | Starts, continues, stops and saves people searches through your own Sales Navigator browser or Apify, searches Hunter through Pipedream, and enriches a contact from LinkedIn. Apify, Hunter and LinkedIn enrichment can use metered provider credits. |
+| Sales Navigator audiences | Audience drafts and their steps. | Creates, updates, finalizes and archives audience drafts. Archiving keeps saved contacts and companies. |
+| Meeting notes | Linked meeting notes. | Applies source-checked facts from a linked meeting note to deal fields (using AI analysis) and attaches meeting links to it. |
+| Connections and setup | Connection and sender status. | Creates sign-in links to connect Hunter, connects an already verified outreach sender in a paused state, and confirms command-line setup. A workspace owner or admin can ask a member to connect their own LinkedIn account, which sends that member one email, and can revoke the request. |
 
 The plugin has three skills: Manage CRM, Sales Navigator audience, and Save lead
 research. They guide Claude through the IndieCRM tools.
@@ -40,9 +46,9 @@ OAuth, and every request uses that account's workspace permissions.
   workspaces with New leads access. LinkedIn enrichment can use metered
   provider research and runs only when you request it.
 
-The connector cannot send emails, schedule meetings, or delete contacts or
-companies. Product deletion is a separate tool that acts only on the exact
-product you select. Returned CRM data is processed by Anthropic when used in
+The connector does not send outreach messages, schedule meetings, or delete
+contacts or companies. The only email it sends is the member connection
+request described above. Returned CRM data is processed by Anthropic when used in
 Claude. You can disconnect IndieCRM in Claude whenever you no longer need it.
 
 ## Data sources, legal basis and opt-out

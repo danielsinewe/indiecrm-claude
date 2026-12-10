@@ -77,10 +77,12 @@ per page. Follow nextOffset until null; saved research lead lists also support p
 New leads private beta and verified Sales Navigator lead URLs. LinkedIn enrichment
 can use metered provider research and runs only when requested.
 
-The connector cannot send emails, schedule calendar meetings, delete contacts or
-companies, or edit arbitrary contact/company fields. Product deletion is an
-explicit separate tool, restricted to the exact selected product. Logging an email or meeting saves an
-activity. Use the IndieCRM app for sending and scheduling.
+The connector does not send outreach messages, schedule meetings, or delete
+contacts or companies. It can create, update and delete products (deletion acts
+only on the exact selected product), archive audience drafts, update company
+fields, log activities, run metered people searches and enrichment, and send one
+email when a workspace owner asks a member to connect their own LinkedIn account.
+The plugin README lists every action. Use the IndieCRM app for sending and scheduling.
 
 ## Data sources, legal basis and opt-out
 
