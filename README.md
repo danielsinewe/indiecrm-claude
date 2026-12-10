@@ -82,6 +82,18 @@ companies, or edit arbitrary contact/company fields. Product deletion is an
 explicit separate tool, restricted to the exact selected product. Logging an email or meeting saves an
 activity. Use the IndieCRM app for sending and scheduling.
 
+## Data sources, legal basis and opt-out
+
+IndieCRM stores business contact details that each workspace adds itself:
+records entered by its users, contacts saved from the user's own LinkedIn Sales
+Navigator session, and, when a user requests it, public professional information
+from research providers (Apify, and Hunter through Pipedream). Each customer
+workspace is the controller of its contact data and holds it on the basis of its
+legitimate interest in business-to-business sales. IndieCRM processes it as
+their processor. If you are listed in an IndieCRM workspace and want your data
+removed, email hello@danielsinewe.com. We'll pass the request to the workspace
+concerned and reply within one month.
+
 ## Privacy and support
 
 The package contains no API keys, account data, local executables, or hooks.
