@@ -106,6 +106,20 @@ unsubscribe links and one-click headers. A valid unsubscribe suppresses the addr
 across that workspace's outreach campaigns and cancels queued or blocked jobs.
 It does not suppress every workspace or the separate transactional member email.
 
+## Data sources, legal basis and opt-out
+
+Business contact data can come from records entered or imported by the customer
+workspace, a member's authorized paired LinkedIn Sales Navigator session, or
+requested Apify research. Hunter through Pipedream is restricted to developer access.
+
+The customer workspace is the controller and must establish a valid legal basis
+for its use. This may include legitimate interest for B2B relationship management
+where applicable. IndieCRM acts as processor for that workspace's contact data.
+
+To object, opt out or request removal of your contact data, email
+hello@danielsinewe.com and include the relevant workspace if known. We forward the
+request to the responsible customer and respond within one month.
+
 ## Privacy and support
 
 The package contains instructions and a hosted connector, with no API keys,
@@ -114,11 +128,6 @@ IndieCRM access. Returned records are processed by Anthropic. Research providers
 and the configured AI service receive the information needed for those operations.
 Disconnecting IndieCRM in Claude stops that host connection. Scheduled IndieCRM
 campaigns and research need their own pause or stop action.
-
-Each customer workspace controls its contact data and is responsible for a lawful
-basis for its use. IndieCRM processes that data on the workspace's behalf. For
-privacy or removal requests, contact hello@danielsinewe.com with the relevant
-workspace context.
 
 - [Setup and support](https://indiecrm.app/claude)
 - [Privacy Notice](https://indiecrm.app/privacy)

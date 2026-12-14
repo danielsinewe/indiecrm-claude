@@ -72,6 +72,20 @@ suppresses that address across the workspace's outreach campaigns and cancels
 queued or blocked jobs. This scope excludes other workspaces and the separate
 transactional member email.
 
+## Data sources, legal basis and opt-out
+
+Business contact data can come from records entered or imported by the customer
+workspace, a member's authorized paired LinkedIn Sales Navigator session, or
+requested Apify research. Hunter through Pipedream is restricted to developer access.
+
+The customer workspace is the controller and must establish a valid legal basis
+for its use. This may include legitimate interest for B2B relationship management
+where applicable. IndieCRM acts as processor for that workspace's contact data.
+
+To object, opt out or request removal of your contact data, email
+hello@danielsinewe.com and include the relevant workspace if known. We forward the
+request to the responsible customer and respond within one month.
+
 ## Data and privacy
 
 The package contains instructions and one hosted connector, with no local
@@ -81,6 +95,5 @@ Research providers and the configured AI service receive the information needed
 for those operations. Disconnecting the host connector stops that connection.
 It does not pause work already scheduled in IndieCRM.
 
-Customer workspaces control their contact data and determine the lawful basis
-for its use. IndieCRM processes the data on their behalf. Setup instructions,
-the privacy notice, terms and support contact are in the repository's main README.
+Setup instructions, the privacy notice, terms and support contact are in the
+repository's main README.
