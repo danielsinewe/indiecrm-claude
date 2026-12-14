@@ -1,8 +1,8 @@
 {
   "name": "indiecrm",
   "displayName": "IndieCRM",
-  "version": "0.1.10",
-  "description": "Manage your IndieCRM pipeline from Claude: read and update deals, contacts, companies and products, log activities, run people searches and enrichment, build Sales Navigator audiences, and save verified lead research.",
+  "version": "0.1.11",
+  "description": "Manage CRM records and products, including product deletion, prepare and authorize eligible Gmail campaigns, request member connections, and run metered research and meeting analysis with workspace permissions.",
   "author": {
     "name": "IndieCRM",
     "url": "https://indiecrm.app"

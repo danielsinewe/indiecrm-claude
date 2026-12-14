@@ -2,137 +2,137 @@
 
 ![IndieCRM](assets/logo.png)
 
-Your sales pipeline, one conversation away. Connect IndieCRM to Claude to review
-open deals, find the right contact, and keep your pipeline current while you work.
-Works with Claude, Cowork, and Claude Code using your existing IndieCRM account.
+Connect IndieCRM to Claude, Cowork or Claude Code to review your pipeline, find
+saved contacts and keep deals current with your existing account. The hosted
+connector can also change records, permanently delete a selected product,
+authorize eligible queued email and run research or AI analysis that consumes
+usage credits. Available tools depend on your host, account access and settings.
 
-## Put your pipeline to work
+## Start with your pipeline
 
-| Workflow | What Claude can do |
-| --- | --- |
-| Pipeline review | Review recent open deals, group values by currency, and suggest next steps. |
-| Contact lookup | Find contacts and companies in the workspace you choose. |
-| Deal updates | Create deals, move them between pipeline stages, and record notes or calls. |
-| Research handoff | Save verified lead research and available images to New leads, for workspaces with private beta access. |
+> Review my open deals in my chosen workspace and recommend the next step for each.
 
-## Start with a conversation
-
-> Review my open deals. Which ones should I focus on this week, and why?
-
-> Find Acme in my contacts and show me what is saved about the company.
+> Find Acme in my saved contacts and show me its company details.
 
 > Move the Acme demo deal to Negotiation and record that the demo went well.
 
-> Save this verified Sales Navigator lead list to New leads in my workspace.
-
-Claude uses records returned by IndieCRM and asks when a target is ambiguous.
-Research imports require verified Sales Navigator lead URLs and New leads beta access.
+Claude resolves your accessible workspace and asks when a target is ambiguous.
+Deal, contact and company lists return at most 200 rows per call. Continue with
+returned nextOffset values before treating a list as complete. Research imports
+require New leads beta access and verified source identities.
 
 ## Claude and Cowork
 
 1. Open **Customize → Connectors → Add custom connector** in Claude.
-2. Name the connector **IndieCRM** and enter `https://indiecrm.app/mcp`.
-   If the dialog asks for authentication settings, choose **Sign in now** and
-   **Register automatically**. Leave the client ID and secret empty.
-3. Add the connector, select **Connect**, and sign in to IndieCRM to approve access.
-   On Team and Enterprise plans, an owner first adds the connector for the organization;
-   each person then connects with their own IndieCRM account.
+2. Name it **IndieCRM** and enter `https://indiecrm.app/mcp`. If asked, choose
+   **Sign in now** and **Register automatically**. Leave client ID and secret empty.
+3. Add the connector, choose **Connect**, and sign in to IndieCRM to approve access.
+   On Team and Enterprise plans, an owner adds the connector first. Each person
+   then connects their own IndieCRM account.
 
-For the guided workflows, download
+For guided workflows, download
 [indiecrm-claude.zip](https://github.com/danielsinewe/indiecrm-claude/releases/latest/download/indiecrm-claude.zip).
 Open **Customize → Plugins → Add → Upload plugin**, select the ZIP, and connect
-IndieCRM on the plugin's **Connectors** tab. The package contains three skills:
+IndieCRM on the plugin's **Connectors** tab. There are four skills, `indiecrm`,
 `manage-crm`, `sales-navigator-audience` and `save-lead-research`.
 
 ## Claude Code
+
+```sh
+claude plugin install indiecrm --marketplace danielsinewe/indiecrm-claude
+```
+
+Start Claude Code, run `/mcp`, and authenticate IndieCRM in your browser. The four
+entrypoints are `/indiecrm:indiecrm`, `/indiecrm:manage-crm`,
+`/indiecrm:sales-navigator-audience` and `/indiecrm:save-lead-research`.
+
+Older clients can use the two-step installation.
 
 ```sh
 claude plugin marketplace add danielsinewe/indiecrm-claude
 claude plugin install indiecrm@indiecrm-plugins
 ```
 
-Start Claude Code and use `/mcp` to authenticate IndieCRM in your browser.
-The skills are available as `/indiecrm:manage-crm`,
-`/indiecrm:sales-navigator-audience` and `/indiecrm:save-lead-research`.
-
-For just the connector, use this instead of installing the plugin:
+For the connector without guided skills, use this route instead of the plugin.
 
 ```sh
 claude mcp add --transport http --scope user indiecrm https://indiecrm.app/mcp
 ```
 
-Authenticate with `/mcp`. Avoid installing both routes in the same Claude Code
-session so you do not expose duplicate CRM tool sets.
+Authenticate with `/mcp`. Choose one installation route per session to avoid
+exposing duplicate CRM tool sets.
 
-## Try it
+## Capabilities and effects
 
-> Review my IndieCRM pipeline and suggest next steps for my open deals.
+| Area | Supported effects |
+| --- | --- |
+| Pipeline and companies | Reads saved records, follow-ups and history. Creates and moves deals, pins them, repairs contact links, updates company fields and logs activities. An email or meeting activity is a saved history entry. |
+| Products | Creates and updates private product context. Permanently deletes an exact selected product. Contacts, companies and deals remain, while assignments can change under workspace rules. |
+| Email campaigns | Saves or replaces owned unactivated draft settings, copy and recipient evidence, previews copy and checks sender readiness. Explicit send authorization can activate eligible queued Gmail delivery through the official Gmail API. |
+| Member requests and connections | Owners/admins can send an existing member a transactional Clerk email requesting their own LinkedIn/Sales Navigator connection and revoke the request link. This grants no membership or account access. Existing verified LinkedIn sender setup saves a paused connection. |
+| People search and enrichment | Searches through a paired authenticated Sales Navigator/browser connection or metered Apify. Saves contact/company details and private images. Hunter/Pipedream operations are developer-restricted. |
+| Saved research and audiences | Saves private research batches, results and images. Creates, updates, finalizes and archives audience drafts. Internal research publication saves workspace results. |
+| Qualification and meeting analysis | Saved keyword rules can qualify leads on future scans and start metered recovery. Granola analysis retrieves linked notes/transcripts, sends evidence and target CRM context to the configured AI service, then applies supported field updates. |
+| CLI setup | Completes an existing authorized setup request without minting credentials or granting membership. |
 
-> Move the Acme demo deal to Negotiation and log a note that the demo went well.
+Campaign activation requires explicit send authorization and must still satisfy
+service enablement, sender ownership/readiness, recorded recipient-specific
+verification/permission evidence and workspace suppression checks. Saving a draft
+or evidence does not send mail or independently verify the address or legal basis.
+Activation is a saved state, so it does not prove delivery or current sending availability.
+The connector has no arbitrary standalone email, calendar scheduling,
+contact/company deletion, LinkedIn message/invitation or social-post action.
 
-Claude discovers your workspaces first. Tell it which workspace to use when you
-have more than one. All calls use your existing account and workspace permissions.
-Deal, contact and company lists support offset pagination with at most 200 rows
-per page. Follow nextOffset until null; saved research lead lists also support pagination. Lead research imports require the
-New leads private beta and verified Sales Navigator lead URLs. LinkedIn enrichment
-can use metered provider research and runs only when requested.
+## Continuing work and stopping
 
-The connector does not send outreach messages, schedule meetings, or delete
-contacts or companies. It can create, update and delete products (deletion acts
-only on the exact selected product), archive audience drafts, update company
-fields, log activities, run metered people searches and enrichment, and send one
-email when a workspace owner asks a member to connect their own LinkedIn account.
-The plugin README lists every action. Use the IndieCRM app for sending and scheduling.
+Supported people searches collect all available pages by default unless collection
+is limited, subject to source availability and usage limits. Search and media work
+may continue after the initial call. Media completion can download source images
+and use reserved provider recovery. Enabled qualification rules apply to future
+scans. These operations can incur provider or AI usage.
 
-## Data sources, legal basis and opt-out
-
-IndieCRM stores business contact details that each workspace adds itself:
-records entered by its users, contacts saved from the user's own LinkedIn Sales
-Navigator session, and, when a user requests it, public professional information
-from research providers (Apify, and Hunter through Pipedream). Each customer
-workspace is the controller of its contact data and holds it on the basis of its
-legitimate interest in business-to-business sales. IndieCRM processes it as
-their processor. If you are listed in an IndieCRM workspace and want your data
-removed, email hello@danielsinewe.com. We'll pass the request to the workspace
-concerned and reply within one month.
+Pause or stop campaigns and research separately in IndieCRM. Stopping affects
+future eligible work and cannot recall an in-flight message or provider request,
+refund consumed credits or erase saved results. Outreach emails include recipient
+unsubscribe links and one-click headers. A valid unsubscribe suppresses the address
+across that workspace's outreach campaigns and cancels queued or blocked jobs.
+It does not suppress every workspace or the separate transactional member email.
 
 ## Privacy and support
 
-The package contains no API keys, account data, local executables, or hooks.
-OAuth connects each person to their own IndieCRM account. Returned CRM data is
-processed by Anthropic when used in Claude. Disconnect IndieCRM in Claude's
-connector settings when you no longer need it.
+The package contains instructions and a hosted connector, with no API keys,
+account data, local executables or hooks. OAuth uses each person's existing
+IndieCRM access. Returned records are processed by Anthropic. Research providers
+and the configured AI service receive the information needed for those operations.
+Disconnecting IndieCRM in Claude stops that host connection. Scheduled IndieCRM
+campaigns and research need their own pause or stop action.
+
+Each customer workspace controls its contact data and is responsible for a lawful
+basis for its use. IndieCRM processes that data on the workspace's behalf. For
+privacy or removal requests, contact hello@danielsinewe.com with the relevant
+workspace context.
 
 - [Setup and support](https://indiecrm.app/claude)
 - [Privacy Notice](https://indiecrm.app/privacy)
 - [Terms & Conditions](https://indiecrm.app/terms)
 - [Support](https://indiecrm.app/support)
-- Contact: hello@danielsinewe.com
 
-This public repository and its download are available for direct installation.
-They do not imply an approved listing in Anthropic's directory. Directory review
-and publication are separate steps. IndieCRM is operated by Daniel Sinewe.
+The repository and download support direct installation. IndieCRM is not currently
+listed in Anthropic's directory. IndieCRM is operated by Daniel Sinewe. The hosted
+service has its own terms. The bundled README groups the supported capabilities.
 
-## Package layout
+## Updates and package layout
 
-`.claude-plugin/marketplace.json` lists `plugins/indiecrm`. That plugin contains
-its own `.claude-plugin/plugin.json`, `.mcp.json`, skills, README, license, and
-brand assets. Only the connector configuration and workflow instructions are
-published here; the hosted IndieCRM service has its own terms.
+The marketplace manifest lists `plugins/indiecrm`, which contains its own manifest,
+MCP configuration, four skills, README, license and brand assets.
 
-## Updates
-
-Claude Code: run `claude plugin marketplace update indiecrm-plugins`, then
+Run `claude plugin marketplace update indiecrm-plugins`, then
 `claude plugin update indiecrm@indiecrm-plugins`. Apply the update in the next
-session as directed by Claude Code. For uploaded ZIPs, download the new release
-and update through the host plugin controls; an old uploaded archive does not
-automatically become a new skill version. The HTTPS service updates separately.
-After updating, confirm the loaded version, all three skills and the MCP server,
-then ask for a read in an explicitly named workspace. No reinstall or reconnection
-is a substitute for checking the actual loaded tool catalog.
+session as directed by Claude Code. Uploaded ZIPs must be updated through the
+host's plugin controls. The HTTPS service updates separately.
 
-Audience planning needs supported audience tools plus a permitted signed-in
-source browser. If the host omits a required tool, report the exact missing name
-and stop that step; do not invent a schema, use an alias experiment, or silently
-switch to a local CLI. Installation and validation alone do not establish a
-successful authenticated workflow in every host.
+After updating, check the loaded version, all four skills and the MCP server,
+then request a read in an explicitly named workspace. Audience workflows also
+need their supported tools and an allowed signed-in source browser. Report a
+missing operation and preserve the checkpoint. Installation and validation alone
+do not establish an authenticated workflow in every host.

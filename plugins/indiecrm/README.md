@@ -1,68 +1,78 @@
 # IndieCRM for Claude
 
-Your sales pipeline, one conversation away. This plugin connects Claude to your
-IndieCRM account so you can review open deals, find the right contact, and keep
-your pipeline current while you work.
+Review your sales pipeline, find saved contacts and keep deals current from
+Claude using your existing IndieCRM account. Tools can change CRM records,
+permanently delete an exact product, authorize eligible email delivery and run
+metered research or AI analysis. Availability depends on your host, permissions
+and service settings.
 
-## What it does
+## Capabilities and effects
 
-It reads and changes data in your IndieCRM workspace. Everything below runs
-only when you ask for it.
+| Area | Supported effects |
+| --- | --- |
+| Pipeline and companies | Reads deals, contacts, companies, follow-ups and history. Creates and moves deals, pins them, repairs contact links, updates company fields and saves activities. Logging an email or meeting creates a history entry. |
+| Products | Creates and updates private product context. Permanently deletes the exact selected product. Contacts, companies and deals remain, while product assignments can change under workspace rules. |
+| Email campaigns | Saves or replaces owned unactivated campaign drafts and recipient evidence, previews copy and checks sender readiness. Explicit send authorization can activate queued delivery through the official Gmail API. |
+| Member requests and connections | Owners/admins can send an existing member a transactional Clerk email asking them to connect their own LinkedIn/Sales Navigator account and revoke that request link. No membership or account access is granted. Existing verified LinkedIn sender setup saves a paused connection. |
+| Search and enrichment | Uses a paired authenticated Sales Navigator/browser connection or metered Apify. Updates saved details and private images. Hunter/Pipedream operations are developer-restricted. |
+| Research and audiences | Saves private lead lists, research batches, company research and images. Creates, updates, finalizes and archives audience drafts. Internal research publication saves workspace results. |
+| Qualification and meeting analysis | Keyword rules can qualify future scans and start metered recovery. Granola analysis retrieves linked notes/transcripts, sends evidence and target CRM context to the configured AI service, then applies supported field updates. |
+| CLI setup | Completes an existing authorized request without minting credentials or granting workspace membership. |
 
-| Area | Reads | Creates, changes or removes |
-| --- | --- | --- |
-| Pipeline | Deals, contacts, companies, follow-ups, notes, field history and the daily sales brief. | Creates deals, moves them between stages, pins deals, repairs a deal's contact link, updates company fields, and logs notes, calls, emails and meetings as activities. |
-| Products | Products in the workspace. | Creates, updates and deletes products. Deletion acts only on the exact product you select. |
-| Lead research | Saved lead lists, research batches and discovery leads. | Starts and finishes research batches, saves researched leads, company research and images to New leads, and moves saved images. |
-| People search and enrichment | Saved searches and their results. | Starts, continues, stops and saves people searches through your own Sales Navigator browser or Apify, searches Hunter through Pipedream, and enriches a contact from LinkedIn. Apify, Hunter and LinkedIn enrichment can use metered provider credits. |
-| Sales Navigator audiences | Audience drafts and their steps. | Creates, updates, finalizes and archives audience drafts. Archiving keeps saved contacts and companies. |
-| Meeting notes | Linked meeting notes. | Applies source-checked facts from a linked meeting note to deal fields (using AI analysis) and attaches meeting links to it. |
-| Connections and setup | Connection and sender status. | Creates sign-in links to connect Hunter, connects an already verified outreach sender in a paused state, and confirms command-line setup. A workspace owner or admin can ask a member to connect their own LinkedIn account, which sends that member one email, and can revoke the request. |
-
-The plugin has three skills: Manage CRM, Sales Navigator audience, and Save lead
-research. They guide Claude through the IndieCRM tools.
+There are four skills, IndieCRM, Manage CRM, Sales Navigator audience and Save
+lead research. They guide the host through the tools it actually exposes.
 
 ## Try it
 
-> Review my open deals. Which ones should I focus on this week, and why?
+> Review my open deals in my chosen workspace and recommend next steps.
 
-> Find Acme in my contacts and show me what is saved about the company.
+> Find Acme in my saved contacts and show me its company details.
 
 > Move the Acme demo deal to Negotiation and record that the demo went well.
 
-Claude asks which workspace to use when you have more than one, and asks when a
-target is ambiguous.
+The host resolves the selected workspace and asks when a record is ambiguous.
+Lists return at most 200 records per call, with continuation when nextOffset is
+returned. Research imports require New leads beta access and verified source identities.
 
-## What it sends and where
+## Email authorization and limits
 
-The plugin contains instructions and one connector. It runs no local programs.
-The connector is IndieCRM's own hosted service. You sign in with your IndieCRM account through
-OAuth, and every request uses that account's workspace permissions.
+Drafts, previews and saved evidence perform no sending. Activation requires
+explicit send authorization and must pass service enablement, sender
+ownership/readiness, recorded recipient-specific verification/permission evidence
+and workspace suppression checks. A saved declaration does not independently
+verify an address or legal basis. A campaign's active state authorizes later
+eligible email jobs and does not establish delivery or current sending availability.
 
-- CRM records you ask about are read from IndieCRM and shown to Claude.
-- Changes you ask for, such as new deals, stage moves and notes, are saved to
-  your IndieCRM workspace.
-- Lead research and images are saved only when you ask, and only for
-  workspaces with New leads access. LinkedIn enrichment can use metered
-  provider research and runs only when you request it.
+The connector has no arbitrary standalone email, calendar scheduling,
+contact/company deletion, LinkedIn message/invitation or social-post action.
+Members complete their own personal account connection through the normal flow.
 
-The connector does not send outreach messages, schedule meetings, or delete
-contacts or companies. The only email it sends is the member connection
-request described above. Returned CRM data is processed by Anthropic when used in
-Claude. You can disconnect IndieCRM in Claude whenever you no longer need it.
+## Continuing work and controls
 
-## Data sources, legal basis and opt-out
+Supported people searches collect all available pages by default unless
+collection is limited, subject to source availability and usage limits. Search
+and media work may continue after the initial request. Media completion downloads
+source images and can use reserved provider recovery. An enabled qualification
+keyword can qualify future scans and trigger metered enrichment. Research,
+provider recovery and meeting analysis can consume usage credits.
 
-IndieCRM stores business contact details that each workspace adds itself:
-records entered by its users, contacts saved from the user's own LinkedIn Sales
-Navigator session, and, when a user requests it, public professional information
-from research providers (Apify, and Hunter through Pipedream). Each customer
-workspace is the controller of its contact data and holds it on the basis of its
-legitimate interest in business-to-business sales. IndieCRM processes it as
-their processor. If you are listed in an IndieCRM workspace and want your data
-removed, email the IndieCRM privacy contact given in the repository's main
-README and in the privacy notice. We'll pass the request to the workspace
-concerned and reply within one month.
+Pause or stop scheduled campaigns and research separately in IndieCRM. This
+stops future eligible work without recalling an in-flight message or provider
+request, refunding consumed credits or erasing saved results. Outreach emails
+include recipient unsubscribe links and one-click headers. A valid unsubscribe
+suppresses that address across the workspace's outreach campaigns and cancels
+queued or blocked jobs. This scope excludes other workspaces and the separate
+transactional member email.
 
-Setup steps, the privacy notice, terms and support contacts are in the
-repository's main README.
+## Data and privacy
+
+The package contains instructions and one hosted connector, with no local
+programs or bundled credentials. OAuth uses the signed-in user's existing
+workspace permissions. Records returned to Claude are processed by Anthropic.
+Research providers and the configured AI service receive the information needed
+for those operations. Disconnecting the host connector stops that connection.
+It does not pause work already scheduled in IndieCRM.
+
+Customer workspaces control their contact data and determine the lawful basis
+for its use. IndieCRM processes the data on their behalf. Setup instructions,
+the privacy notice, terms and support contact are in the repository's main README.

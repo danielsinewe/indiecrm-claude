@@ -1,6 +1,6 @@
 ---
 name: manage-crm
-description: Use when the user wants to work with their IndieCRM pipeline, prioritize leads and follow-ups, draft outreach, manage contacts, companies or products, log activities, or connect an allowed browser for verified lead research.
+description: Use when the user wants to work with their IndieCRM pipeline, prioritize leads and follow-ups, manage email campaigns, contacts, companies or products, log activities, or connect an allowed browser for verified lead research.
 ---
 
 # Work with IndieCRM
@@ -11,8 +11,10 @@ schemas before calling them; the host may prefix their names.
 
 ## Check the requested action first
 
-These tools cannot send arbitrary email, schedule calendar meetings, or delete contacts
-and companies. If the request only asks for one of those actions, explain the
+These tools cannot send arbitrary standalone email, schedule calendar meetings,
+delete contacts or companies, or send LinkedIn messages, invitations or social
+posts. Eligible email campaigns use the guarded workflow below. If the request
+only asks for an unsupported action, explain the
 limit without calling any IndieCRM tool, including workspace or record lookups.
 Do not log an activity as a substitute, claim success, or use browser automation
 or another connector to perform the unsupported action as part of this plugin.
@@ -21,6 +23,53 @@ activity requires a separate request to record it.
 
 For a request combining supported and unsupported actions, perform only the
 supported changes the user explicitly requested and explain the remaining limit.
+
+## Work with email campaigns
+
+Discover the current schemas for `get_outreach_overview`,
+`preview_outreach_campaign`, `save_outreach_campaign`, `save_outreach_lead`,
+`check_outreach_sender` and `control_outreach_campaign`. A visible tool does not
+establish that sending is enabled or that a recipient is eligible. Keep the
+selected app and signed-in member's ownership throughout the workflow.
+
+1. Read `get_outreach_overview` for the member's own sender IDs, campaigns,
+   readiness and sendingEnabled. Include the exact campaignId to inspect saved
+   copy and recipient evidence. Report snapshotMayBeIncomplete when present.
+2. Use `save_outreach_campaign` only for requested draft changes. Saving an
+   existing unactivated draft replaces its supplied settings, sender and complete
+   steps. Activated campaigns are immutable. Preview the exact rendered copy for
+   each intended CRM contact with `preview_outreach_campaign`. These operations
+   do not activate or send.
+3. Resolve each recipient as an exact saved contact in the selected app. Use
+   `save_outreach_lead` to save the contact's current email, source and the actual
+   verification/permission declarations and evidence. This replaces that
+   campaign/contact pair's saved evidence. Do not invent verification or consent,
+   treat a CRM address as permission, or use a suppressed recipient. A saved
+   declaration does not independently establish its truth or legal basis.
+4. If the user requests a sender check, use `check_outreach_sender` with the
+   member's own accountId, real DKIM selector and explicit dedicated-sender
+   declaration. It saves readiness evidence without enabling delivery. Report
+   unavailable settings or evidence accurately rather than attempting a bypass.
+5. Before activation, review the exact sender, recipients, rendered copy and
+   recorded verification/permission evidence. Use `control_outreach_campaign`
+   with state active and confirmSend=true only when the user explicitly
+   authorized that activation and its recipients. Preserve an authorization
+   already given for those exact reviewed details. Service enablement, sender
+   readiness, workspace, suppression and terminal-state guards still apply.
+   Activation authorizes queued Gmail jobs that can run later. Report the saved
+   state separately from actual provider delivery evidence.
+6. Use the same control tool for an authorized pause or stop. These actions need
+   no send authorization and affect future eligible work. They cannot recall a
+   message already in flight. A valid recipient unsubscribe suppresses the
+   address across this workspace's outreach campaigns and cancels queued or
+   blocked jobs. It does not suppress other workspaces or transactional member
+   connection emails.
+
+After an uncertain write, read the exact campaign and its saved recipients
+before retrying. No-id draft creation can create duplicates and recipient saves
+replace evidence. Never repeat activation or report a send merely because a
+request timed out. A draft's channel value does not establish support for
+LinkedIn delivery.
 
 ## Request an existing member to connect LinkedIn
 
@@ -330,7 +379,9 @@ request ID returned by a completed enrichment. Do not enrich a contact during a
 simple lookup. CLI setup tools concern a pending setup request from Apps & CLI;
 use them only when the user explicitly asks to complete that setup.
 
-CRM tools support the company fields above. Other arbitrary contact edits, contact or company creation,
-contact/company deletion, message sending and calendar scheduling require their supported app workflows.
+CRM tools support the company fields above and the guarded email campaign
+workflow. Other arbitrary contact edits, contact or company creation,
+contact/company deletion, arbitrary standalone email and calendar scheduling
+require their supported app workflows.
 Explain the available path in the IndieCRM app when the requested action needs
 those features.
