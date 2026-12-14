@@ -12,7 +12,7 @@
       "name": "indiecrm",
       "source": "./plugins/indiecrm",
       "description": "Manage CRM records and products, including product deletion, prepare and authorize eligible Gmail campaigns, request member connections, and run metered research and meeting analysis with workspace permissions.",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "category": "productivity",
       "keywords": [
         "crm",
