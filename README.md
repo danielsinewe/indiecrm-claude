@@ -1,5 +1,7 @@
 # IndieCRM for Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-danielsinewe-indiecrm-claude-5af0e757/badge.svg)](https://www.tensorblock.co/mcp/servers/github-danielsinewe-indiecrm-claude-5af0e757)
+
 ![IndieCRM](assets/logo.png)
 
 Connect IndieCRM to Claude, Cowork or Claude Code to review your pipeline, find

@@ -1,5 +1,7 @@
 # IndieCRM for Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-danielsinewe-indiecrm-claude-5af0e757/badge.svg)](https://www.tensorblock.co/mcp/servers/github-danielsinewe-indiecrm-claude-5af0e757)
+
 Review your sales pipeline, find saved contacts and keep deals current from
 Claude using your existing IndieCRM account. Tools can change CRM records,
 permanently delete an exact product, authorize eligible email delivery and run
